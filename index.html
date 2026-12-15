@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipti Ghiya | Backend and Systems Engineer</title>
+<meta name="description" content="Backend engineer with 5+ years of experience, now doing an M.S. in Computer Engineering. Projects in data governance, ML for cluster workloads, file systems, and CPU design.">
+<style>
+  :root {
+    --bg: #f8f6fc;
+    --card: #ffffff;
+    --ink: #2a2640;
+    --muted: #6b6685;
+    --accent: #7766b5;
+    --soft: #ebe6f6;
+    --line: #ddd6ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17141f;
+      --card: #211d2d;
+      --ink: #efeaf9;
+      --muted: #a9a2c2;
+      --accent: #a99be0;
+      --soft: #2d2840;
+      --line: #3a3452;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 64px 0 36px; }
+  .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--accent); }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 10px 0 14px; letter-spacing: -0.02em; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 8px 16px; border-radius: 999px; font-size: 15px;
+  }
+  .links a:hover { border-color: var(--accent); text-decoration: none; }
+  section { padding: 30px 0; }
+  h2 { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; font-weight: 600; }
+  .project {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; margin-bottom: 18px;
+  }
+  .project h3 { margin: 0 0 4px; font-size: 22px; }
+  .tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--muted); }
+  .project p { margin: 12px 0 14px; }
+  .result { font-weight: 600; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 4px; }
+  .box {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 11px; font-size: 13.5px;
+  }
+  .arrow { color: var(--accent); font-size: 15px; }
+  .timeline .item { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .timeline .item:first-child { border-top: none; padding-top: 0; }
+  .timeline h3 { margin: 0; font-size: 17px; }
+  .timeline .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .timeline p { margin: 4px 0 0; color: var(--muted); font-size: 15px; max-width: 600px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { background: var(--soft); border-radius: 999px; padding: 5px 13px; font-size: 14px; }
+  footer { padding: 40px 0 70px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">backend / systems / data</div>
+    <h1>Dipti Ghiya</h1>
+    <p class="lead">I'm a backend engineer with 5+ years of experience. I like turning messy problems into simple designs, and I'm now doing my master's in Computer Engineering to learn how things work under the hood.</p>
+    <div class="links">
+      <a href="https://github.com/diptighiya">GitHub</a>
+      <a href="https://www.linkedin.com/in/dipti-ghiya">LinkedIn</a>
+      <a href="mailto:dipti.ghiya.umesh@gmail.com">Email</a>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+
+    <article class="project">
+      <h3>Vaultline</h3>
+      <div class="tag">Governed data-sharing platform | FastAPI, PostgreSQL, OPA, Presidio</div>
+      <p>A self-service data catalog with approval workflows and time-limited access grants. Access rules are enforced with role-based column masking and row filtering, using OPA policies and PostgreSQL Row Level Security.</p>
+      <p>PII is detected automatically on upload, and every action lands in an immutable audit trail for compliance.</p>
+      <div class="flow">
+        <span class="box">Upload</span><span class="arrow">&rarr;</span>
+        <span class="box">PII detection</span><span class="arrow">&rarr;</span>
+        <span class="box">Catalog</span><span class="arrow">&rarr;</span>
+        <span class="box">Approval</span><span class="arrow">&rarr;</span>
+        <span class="box">Time-limited grant</span><span class="arrow">&rarr;</span>
+        <span class="box">Masked access</span><span class="arrow">&rarr;</span>
+        <span class="box">Audit trail</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Headroom</h3>
+      <div class="tag">Predictive resource sizing for cluster workloads | Python, XGBoost, pandas</div>
+      <p class="result">Cut memory waste by 61% and CPU waste by 22%.</p>
+      <p>Recommends resources for jobs from historical traces. A hybrid ML plus P95 policy lowered CPU violations from 16.7% to 3.6%. Benchmarked four strategies on 1.7M+ rows of public Google and Alibaba production traces.</p>
+      <div class="flow">
+        <span class="box">Job traces</span><span class="arrow">&rarr;</span>
+        <span class="box">Features</span><span class="arrow">&rarr;</span>
+        <span class="box">XGBoost + P95 policy</span><span class="arrow">&rarr;</span>
+        <span class="box">Resource recommendation</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Crash-Consistent File System</h3>
+      <div class="tag">Rust, FUSE</div>
+      <p>A file system written in Rust and mounted through FUSE, built to stay consistent after a crash.</p>
+      <div class="flow">
+        <span class="box">Applications</span><span class="arrow">&rarr;</span>
+        <span class="box">FUSE</span><span class="arrow">&rarr;</span>
+        <span class="box">Rust file system</span><span class="arrow">&rarr;</span>
+        <span class="box">Disk</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>16-bit CPU Emulator</h3>
+      <div class="tag">C</div>
+      <p>A 16-bit CPU emulator and two-pass assembler. It models the ALU, control unit, and memory.</p>
+      <div class="flow">
+        <span class="box">Assembly</span><span class="arrow">&rarr;</span>
+        <span class="box">Two-pass assembler</span><span class="arrow">&rarr;</span>
+        <span class="box">ALU + control unit + memory</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="item">
+        <div>
+          <h3>Senior Software Engineer, Avalara</h3>
+          <p>Backend systems for a document management platform (50M+ documents) and an outage detection system that cut failed submissions by 50%. Also built agentic AI workflows with Claude, MCP, and RAG.</p>
+        </div>
+        <div class="when">Mar 2022 to Jul 2025 &middot; Pune</div>
+      </div>
+      <div class="item">
+        <div>
+          <h3>Software Engineer, Accenture</h3>
+          <p>Client-facing Java and Spring Boot microservices for term deposit and credit card workflows.</p>
+        </div>
+        <div class="when">Sep 2019 to Mar 2022</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="item">
+        <div>
+          <h3>M.S. in Computer Engineering, San Jos&eacute; State University</h3>
+          <p>Systems software, computer architecture, networks, and machine learning.</p>
+        </div>
+        <div class="when">Expected May 2027</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>What I work with</h2>
+    <div class="chips">
+      <span>Distributed systems</span><span>Microservices</span><span>Operating systems</span>
+      <span>Agentic AI</span><span>Kafka</span><span>PostgreSQL</span><span>SQL</span>
+      <span>AWS</span><span>Terraform</span><span>Python</span><span>Java</span><span>Rust</span><span>C / C++</span>
+    </div>
+  </section>
+
+  <footer>
+    Open to backend and systems roles. Say hi at <a href="mailto:dipti.ghiya.umesh@gmail.com">dipti.ghiya.umesh@gmail.com</a>.
+  </footer>
+
+</div>
+</body>
+</html>
