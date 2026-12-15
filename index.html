@@ -63,7 +63,21 @@
     background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
     padding: 6px 11px; font-size: 13.5px;
   }
+  .step { display: inline-flex; align-items: center; gap: 6px; }
   .arrow { color: var(--accent); font-size: 15px; }
+  .repo { display: inline-block; margin-top: 12px; font-size: 14px; }
+  .duck { display: block; margin-top: 22px; width: 180px; height: auto; opacity: 0.75; }
+  .duck .pipe { stroke: var(--line); }
+  .duck .packet { fill: var(--accent); opacity: 0.55; }
+  .duck .body { fill: #f2c94c; }
+  .duck .beak { fill: #e8873a; }
+  .duck .eye { fill: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .duck .packet { animation: drift 6s linear infinite; }
+    .duck .packet:nth-of-type(2) { animation-delay: -2s; }
+    .duck .packet:nth-of-type(3) { animation-delay: -4s; }
+  }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(126px); } }
   .timeline .item { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
   .timeline .item:first-child { border-top: none; padding-top: 0; }
   .timeline h3 { margin: 0; font-size: 17px; }
@@ -85,6 +99,9 @@
       <a href="https://github.com/diptighiya">GitHub</a>
       <a href="https://www.linkedin.com/in/dipti-ghiya">LinkedIn</a>
       <a href="mailto:dipti.ghiya.umesh@gmail.com">Email</a>
+      <!-- TODO: add resume.pdf to the repo root, then uncomment this button.
+      <a href="resume.pdf">Resume</a>
+      -->
     </div>
   </header>
 
@@ -97,13 +114,13 @@
       <p>A self-service data catalog with approval workflows and time-limited access grants. Access rules are enforced with role-based column masking and row filtering, using OPA policies and PostgreSQL Row Level Security.</p>
       <p>PII is detected automatically on upload, and every action lands in an immutable audit trail for compliance.</p>
       <div class="flow">
-        <span class="box">Upload</span><span class="arrow">&rarr;</span>
-        <span class="box">PII detection</span><span class="arrow">&rarr;</span>
-        <span class="box">Catalog</span><span class="arrow">&rarr;</span>
-        <span class="box">Approval</span><span class="arrow">&rarr;</span>
-        <span class="box">Time-limited grant</span><span class="arrow">&rarr;</span>
-        <span class="box">Masked access</span><span class="arrow">&rarr;</span>
-        <span class="box">Audit trail</span>
+        <span class="box">Upload</span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">PII detection</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Catalog</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Approval</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Time-limited grant</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Masked access</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Audit trail</span></span>
       </div>
     </article>
 
@@ -113,11 +130,39 @@
       <p class="result">Cut memory waste by 61% and CPU waste by 22%.</p>
       <p>Recommends resources for jobs from historical traces. A hybrid ML plus P95 policy lowered CPU violations from 16.7% to 3.6%. Benchmarked four strategies on 1.7M+ rows of public Google and Alibaba production traces.</p>
       <div class="flow">
-        <span class="box">Job traces</span><span class="arrow">&rarr;</span>
-        <span class="box">Features</span><span class="arrow">&rarr;</span>
-        <span class="box">XGBoost + P95 policy</span><span class="arrow">&rarr;</span>
-        <span class="box">Resource recommendation</span>
+        <span class="box">Job traces</span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Features</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">XGBoost + P95 policy</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Resource recommendation</span></span>
       </div>
+    </article>
+
+    <article class="project">
+      <h3>RTLProbe</h3>
+      <div class="tag">Multimodal ML for RTL debugging and bug localization | Graduate capstone, team of three</div>
+      <p>I lead the synthesis, source mapping, and full-model variant of a three-person graduate capstone. It builds a ranking model that localizes bugs in RTL designs from RTL code, design structure, simulation results, and netlist connectivity.</p>
+      <p>I compared candidate model options for each phase and designed the evaluation (Top-k accuracy and mean reciprocal rank) against coverage-based and source-only baselines.</p>
+      <div class="flow">
+        <span class="box">RTL code, structure, simulation, netlist</span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Ranking model</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Ranked bug locations</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Top-k and MRR vs baselines</span></span>
+      </div>
+    </article>
+
+    <article class="project">
+      <h3>Security Scanner Agent</h3>
+      <div class="tag">Multi-agent vulnerability scanner | Python, LangChain, Semgrep</div>
+      <p>A three-agent pipeline that scans a GitHub repository for security issues. A recon agent maps the codebase, its dependencies, and sensitive areas like auth and database access.</p>
+      <p>An analysis agent runs Semgrep and uses LLM tool calling to find issues that pattern matching misses, such as two smaller issues that chain into a serious one. A report agent then writes a markdown report with fixes. An LLM client switches between Gemini and Groq when one hits a rate limit.</p>
+      <div class="flow">
+        <span class="box">GitHub repo</span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Recon agent</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Semgrep + LLM analysis</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Report agent</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Markdown report</span></span>
+      </div>
+      <a class="repo" href="https://github.com/diptighiya/security-scanner-agent">Code on GitHub &rarr;</a>
     </article>
 
     <article class="project">
@@ -125,10 +170,10 @@
       <div class="tag">Rust, FUSE</div>
       <p>A file system written in Rust and mounted through FUSE, built to stay consistent after a crash.</p>
       <div class="flow">
-        <span class="box">Applications</span><span class="arrow">&rarr;</span>
-        <span class="box">FUSE</span><span class="arrow">&rarr;</span>
-        <span class="box">Rust file system</span><span class="arrow">&rarr;</span>
-        <span class="box">Disk</span>
+        <span class="box">Applications</span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">FUSE</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Rust file system</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Disk</span></span>
       </div>
     </article>
 
@@ -137,10 +182,22 @@
       <div class="tag">C</div>
       <p>A 16-bit CPU emulator and two-pass assembler. It models the ALU, control unit, and memory.</p>
       <div class="flow">
-        <span class="box">Assembly</span><span class="arrow">&rarr;</span>
-        <span class="box">Two-pass assembler</span><span class="arrow">&rarr;</span>
-        <span class="box">ALU + control unit + memory</span>
+        <span class="box">Assembly</span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Two-pass assembler</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">ALU + control unit + memory</span></span>
       </div>
+    </article>
+
+    <article class="project">
+      <h3>StayFinder</h3>
+      <div class="tag">Vacation rental marketplace, team project | Spring Boot, PostgreSQL, React</div>
+      <p>A three-person team project where customers book stays, hosts manage listings, and admins approve listings and view analytics. I own the admin features, infrastructure, and CI/CD. The API uses Spring Boot with PostgreSQL and Flyway migrations. Work in progress.</p>
+      <div class="flow">
+        <span class="box">React web app</span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Spring Boot API</span></span>
+        <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">PostgreSQL</span></span>
+      </div>
+      <a class="repo" href="https://github.com/diptighiya/vacation-rental">Code on GitHub &rarr;</a>
     </article>
   </section>
 
@@ -188,6 +245,18 @@
 
   <footer>
     Open to backend and systems roles. Say hi at <a href="mailto:dipti.ghiya.umesh@gmail.com">dipti.ghiya.umesh@gmail.com</a>.
+    <svg class="duck" viewBox="0 0 180 40" role="img" aria-label="A small duck riding a data pipeline">
+      <line class="pipe" x1="4" y1="30" x2="176" y2="30" stroke-width="2" stroke-linecap="round"/>
+      <circle class="packet" cx="12" cy="30" r="3"/>
+      <circle class="packet" cx="12" cy="30" r="3"/>
+      <circle class="packet" cx="12" cy="30" r="3"/>
+      <g transform="translate(146 6)">
+        <ellipse class="body" cx="12" cy="16" rx="12" ry="7"/>
+        <circle class="body" cx="20" cy="7" r="5.5"/>
+        <path class="beak" d="M25 6.5 L30.5 8 L25 9.5 Z"/>
+        <circle class="eye" cx="21.5" cy="6" r="1"/>
+      </g>
+    </svg>
   </footer>
 
 </div>
