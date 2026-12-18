@@ -154,7 +154,7 @@
       <h3>Security Scanner Agent</h3>
       <div class="tag">Multi-agent vulnerability scanner | Python, LangChain, Semgrep</div>
       <p>A three-agent pipeline that scans a GitHub repository for security issues. A recon agent maps the codebase, its dependencies, and sensitive areas like auth and database access.</p>
-      <p>An analysis agent runs Semgrep and uses LLM tool calling to find issues that pattern matching misses, such as two smaller issues that chain into a serious one. A report agent then writes a markdown report with fixes. An LLM client switches between Gemini and Groq when one hits a rate limit.</p>
+      <p>An analysis agent runs Semgrep first. Its results decide which files the LLM reviews and tell the LLM what is already found, so the LLM looks for issues that pattern matching misses. A second LLM pass checks whether smaller issues chain into a serious one. A report agent then writes a markdown report with fixes. An LLM client switches between Gemini and Groq when one hits a rate limit.</p>
       <div class="flow">
         <span class="box">GitHub repo</span>
         <span class="step"><span class="arrow" aria-hidden="true">&rarr;</span><span class="box">Recon agent</span></span>
